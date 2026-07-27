@@ -14,6 +14,14 @@ Static JSON served over GitHub Pages, consumed by the Box Sets iOS app
 {
   "version": 1,
   "updated": "2026-07-27",
+  "curators": {
+    "jane-smith": {
+      "name": "Jane Smith",
+      "about": "Writes about music for Some Publication. Author of Some Book.",
+      "url": "https://…",
+      "imageURL": "https://…"
+    }
+  },
   "sets": [
     {
       "id": "guardian-2026",
@@ -21,6 +29,7 @@ Static JSON served over GitHub Pages, consumed by the Box Sets iOS app
       "description": "One line shown under the title.",
       "category": "year-end",
       "year": 2026,
+      "curatorID": "jane-smith",
       "source": { "name": "The Guardian", "url": "https://…" },
       "coverArtworkURLs": ["…", "…", "…", "…"],
       "albumCount": 50
@@ -32,8 +41,14 @@ Static JSON served over GitHub Pages, consumed by the Box Sets iOS app
 - `id` — **stable forever**. It keys the per-set file. Never reuse an id for
   different content.
 - `category` — `curated` or `year-end`.
+- `curatorID` — key into the top-level `curators` map. Omit for the app's own
+  sets. Curators live in one place rather than inline per set: a contributor may
+  give several lists, and bios go stale — this way a change is one edit, not one
+  per list. The app shows the curator's name and `about` on the set's page.
 - `source` — required for published lists. Reproducing someone's editorial
   selection without crediting and linking to it is unfair and needlessly risky.
+  Distinct from `curatorID`: `source` is where a published list came from,
+  `curatorID` is a person who made one for you.
 - `coverArtworkURLs` — up to four, for the browse mosaic. Their presence is what
   lets the browse screen render without resolving a single album.
 - `version` — bump only on an incompatible change. Older apps ignore a feed

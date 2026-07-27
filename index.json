@@ -1,12 +1,20 @@
 {
   "version": 1,
   "updated": "2026-07-27",
+  "curators": {
+    "boxsets": {
+      "name": "Box Sets",
+      "about": "Sets put together by the app.",
+      "url": "https://waylaid.github.io/boxsets-curated/"
+    }
+  },
   "sets": [
     {
       "id": "sample-electronic-essentials",
       "name": "Sample: Electronic Essentials",
       "description": "A placeholder set so the app has something to fetch. Delete once you publish real ones.",
       "category": "curated",
+      "curatorID": "boxsets",
       "albumCount": 3,
       "coverArtworkURLs": []
     }
