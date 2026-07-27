@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "updated": "2026-07-27",
+  "sets": [
+    {
+      "id": "sample-electronic-essentials",
+      "name": "Sample: Electronic Essentials",
+      "description": "A placeholder set so the app has something to fetch. Delete once you publish real ones.",
+      "category": "curated",
+      "albumCount": 3,
+      "coverArtworkURLs": []
+    }
+  ]
+}
