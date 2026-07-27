@@ -16,6 +16,28 @@ from datetime import date
 
 HERE = pathlib.Path(__file__).parent
 
+# The order fields appear in an index entry. Purely cosmetic — JSON key order means
+# nothing — but this file is edited by hand, and the app's export writes keys
+# alphabetically, which reads badly next to hand-written entries. Anything not listed
+# is appended afterwards, so an unknown field is never silently dropped.
+FIELD_ORDER = [
+    "id",
+    "name",
+    "description",
+    "category",
+    "year",
+    "curatorID",
+    "source",
+    "albumCount",
+    "coverArtworkURLs",
+]
+
+
+def ordered(entry: dict) -> dict:
+    known = {k: entry[k] for k in FIELD_ORDER if k in entry}
+    rest = {k: v for k, v in entry.items() if k not in FIELD_ORDER}
+    return {**known, **rest}
+
 
 def main() -> int:
     if len(sys.argv) != 2:
@@ -35,8 +57,12 @@ def main() -> int:
     # set updates it in place rather than duplicating it.
     index_path = HERE / "index.json"
     index = json.loads(index_path.read_text())
-    index["sets"] = [s for s in index["sets"] if s["id"] != set_id]
-    index["sets"].append({k: v for k, v in entry.items() if v is not None})
+    existing = next((s for s in index["sets"] if s["id"] == set_id), {})
+    # Keep hand-added fields the app can't know — re-exporting a set to pick up an
+    # album change shouldn't wipe the description or curator you wrote.
+    merged = {**existing, **{k: v for k, v in entry.items() if v is not None}}
+    index["sets"] = [ordered(s) for s in index["sets"] if s["id"] != set_id]
+    index["sets"].append(ordered(merged))
     index["updated"] = date.today().isoformat()
     index_path.write_text(json.dumps(index, indent=2) + "\n")
 

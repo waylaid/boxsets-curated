@@ -17,6 +17,18 @@
       "curatorID": "boxsets",
       "albumCount": 3,
       "coverArtworkURLs": []
+    },
+    {
+      "albumCount": 9,
+      "category": "curated",
+      "coverArtworkURLs": [
+        "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/26/a2/1d/26a21d72-7c72-e442-9384-0da05c3484f9/URA475.jpg/300x300bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/4e/fe/a4/4efea4c0-789d-1cc4-e0bd-c9e1bde6ca5f/607396654734.png/300x300bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8c/23/cf/8c23cf45-6fab-440e-a7a5-c0795d2557f7/652637000573.png/300x300bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a7/a1/d4/a7a1d44f-6e28-d270-a2bc-541ba9c7b5ef/5060516095261.png/300x300bb.jpg"
+      ],
+      "id": "alt-country-folk",
+      "name": "Alt country / folk"
     }
   ]
 }

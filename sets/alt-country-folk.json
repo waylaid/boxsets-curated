@@ -1,0 +1,50 @@
+{
+  "albums": [
+    {
+      "artist": "Nadia Reid",
+      "id": "1153582180",
+      "title": "Listen To Formation, Look For the Signs"
+    },
+    {
+      "artist": "Esther Rose",
+      "id": "1666395007",
+      "title": "Safe to Run"
+    },
+    {
+      "artist": "Mojave 3",
+      "id": "1450131096",
+      "title": "Excuses for Travellers"
+    },
+    {
+      "artist": "Laura Marling",
+      "id": "1876508740",
+      "title": "Song For Our Daughter"
+    },
+    {
+      "artist": "Hurray for the Riff Raff",
+      "id": "1739361797",
+      "title": "The Past Is Still Alive"
+    },
+    {
+      "artist": "Gillian Welch",
+      "id": "1522294572",
+      "title": "Boots No. 2: The Lost Songs, Vol. 1"
+    },
+    {
+      "artist": "Big Thief",
+      "id": "1751255074",
+      "title": "Capacity"
+    },
+    {
+      "artist": "Elaine Palmer",
+      "id": "1449283397",
+      "title": "Desert Songs - EP"
+    },
+    {
+      "artist": "Marika Hackman",
+      "id": "1463028399",
+      "title": "Any Human Friend"
+    }
+  ],
+  "id": "alt-country-folk"
+}
