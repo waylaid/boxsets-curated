@@ -11,8 +11,10 @@
   "sets": [
     {
       "id": "alt-country-folk",
-      "name": "Alt country / folk",
+      "name": "Alt country / folk by BoxSets",
+      "description": "A quick test set",
       "category": "curated",
+      "curatorID": "boxsets",
       "albumCount": 9,
       "coverArtworkURLs": [
         "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/26/a2/1d/26a21d72-7c72-e442-9384-0da05c3484f9/URA475.jpg/300x300bb.jpg",
