@@ -1,0 +1,6 @@
+# The feed is served publicly because the app fetches it without authentication —
+# anything the app can read, anyone with the URL can read. This only asks crawlers
+# not to index it, so it isn't turned up by a search for the repo owner's name.
+# It is not access control.
+User-agent: *
+Disallow: /
