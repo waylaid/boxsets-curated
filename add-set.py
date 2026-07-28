@@ -33,6 +33,11 @@ FIELD_ORDER = [
 ]
 
 
+# Fields that belong to whoever edits index.json. Once set by hand they are never
+# overwritten by a re-export, only filled in when absent.
+HAND_OWNED = ["category", "name", "description"]
+
+
 def ordered(entry: dict) -> dict:
     known = {k: entry[k] for k in FIELD_ORDER if k in entry}
     rest = {k: v for k, v in entry.items() if k not in FIELD_ORDER}
@@ -60,7 +65,14 @@ def main() -> int:
     existing = next((s for s in index["sets"] if s["id"] == set_id), {})
     # Keep hand-added fields the app can't know — re-exporting a set to pick up an
     # album change shouldn't wipe the description or curator you wrote.
-    merged = {**existing, **{k: v for k, v in entry.items() if v is not None}}
+    fresh = {k: v for k, v in entry.items() if v is not None}
+    # The app always exports category "curated" — it has no idea a set is a published
+    # year-end list. Without this, re-exporting a Best Of would silently flip it back and
+    # drop it out of the Best Ofs list, with nothing on screen to explain why.
+    for hand_owned in HAND_OWNED:
+        if hand_owned in existing:
+            fresh.pop(hand_owned, None)
+    merged = {**existing, **fresh}
     index["sets"] = [ordered(s) for s in index["sets"] if s["id"] != set_id]
     index["sets"].append(ordered(merged))
     index["updated"] = date.today().isoformat()
@@ -72,7 +84,13 @@ def main() -> int:
         print(f"  {len(missing)} without a catalog id (will fall back to search):")
         for title in missing:
             print(f"    - {title}")
-    print("\nNow edit index.json to add description / category / curatorID / source.")
+    if existing:
+        print("\nUpdated in place. Hand-edited name / description / category kept.")
+    else:
+        print("\nNow edit index.json:")
+        print("  curated  — add description, curatorID")
+        print("  Best Of  — add description, source {name,url}, year,")
+        print("             set category to \"year-end\", and leave curatorID out")
     return 0
 
 
