@@ -26,6 +26,7 @@
     {
       "id": "the-best-albums-of-2026-so-far-the-guardian",
       "name": "The best albums of 2026 so far",
+      "description": "The Guardian's albums of the year, counted down from 50 to 1.",
       "category": "year-end",
       "year": 2026,
               "source": {
