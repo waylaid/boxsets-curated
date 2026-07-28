@@ -4,7 +4,7 @@
   "curators": {
     "boxsets": {
       "name": "Box Sets",
-      "about": "Sets put together by the app.",
+      "about": "Box Sets is an iOS app that puts the focus on your music collection. Create categories (Box Sets) so you can easily find just the style of music youre looking to listen to. Play the whole box set, album to album, or shuffle the tracks for a unique playlist everytime.",
       "url": "https://waylaid.github.io/boxsets-curated/"
     }
   },
@@ -12,7 +12,7 @@
     {
       "id": "alt-country-folk",
       "name": "Alt country / folk",
-      "description": "A quick test set",
+      "description": "A small collection of our favourite alt-country and alt-folk albums. These albums capture the spirit of country and folk music but add a little indie grit to the mix.",
       "category": "curated",
       "curatorID": "boxsets",
       "albumCount": 9,
