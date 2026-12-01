@@ -42,12 +42,28 @@ except json.JSONDecodeError as error:
 curators = data.get("curators") or {}
 seen = set()
 
+# Sections the app's hub lists. A set whose category matches none of them appears
+# nowhere. With no "sections" list the app shows Best Ofs (year-end) alone.
+sections = data.get("sections")
+section_ids = {"year-end"} if sections is None else set()
+for section in sections or []:
+    if not section.get("id") or not section.get("title"):
+        fail.append(f"section {section}: needs both id and title")
+    elif section["id"] in section_ids:
+        fail.append(f"section {section['id']}: duplicate id")
+    else:
+        section_ids.add(section["id"])
+
 for entry in data.get("sets", []):
     set_id = entry.get("id", "<no id>")
 
     if set_id in seen:
         fail.append(f"{set_id}: duplicate id")
     seen.add(set_id)
+
+    if entry.get("category") not in section_ids:
+        # A warning, not a failure: parking a set out of sight is a fair thing to do.
+        print(f"  warning: {set_id} has category '{entry.get('category')}', which isn't a section — it won't appear in the app")
 
     # The per-set file is what the app fetches when the set is opened. Without it the
     # set browses fine and then opens empty.
