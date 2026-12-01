@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "curators": {
     "boxsets": {
       "name": "Box Sets",
@@ -28,13 +28,13 @@
       ]
     },
     {
-      "id": "resident-records-brighton-2026",
-      "name": "Resident Records, Brighton 2026",
-      "description": "Resident Records, Brighton's albums of the year, counted down from 50 to 1.",
+      "id": "records-of-the-year-2026",
+      "name": "Records of the year, 2026",
+      "description": "Resident Records' (Brighton record shop) albums of the year, counted down from 50 to 1.",
       "category": "year-end",
       "year": 2026,
       "source": {
-        "name": "Resident Records - record shop in Brighton, UK",
+        "name": "Resident Records, Brighton",
         "url": "https://www.resident-music.com/collection/top-100-2026"
       },
       "albumCount": 50,
